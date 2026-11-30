@@ -1,0 +1,15 @@
+WIC2005 Week 8 - YANG Backward Compatibility Evidence
+======================================================
+
+TEST 1: Compatible revision
+Change: Add optional ACL log boolean
+
+Exit code: 0
+RESULT: COMPATIBLE
+
+TEST 2: Breaking revision
+Change: Restrict VLAN ID range from 2..4094 to 100..4094
+
+scratch/wic2005-intent.yang:53: error: the range has been illegally restricted (RFC 7950: sec. 11, p5, bullet 3)
+Exit code: 1
+RESULT: INCOMPATIBLE

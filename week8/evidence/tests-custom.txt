@@ -1,0 +1,66 @@
+WIC2005 Week 8 - YANG Validation Test Results
+=======================================================
+PASS: tests/good.yaml
+  Expected exit code: 0
+  Actual exit code:   0
+PASS: tests/bad-acl-count.yaml
+  Expected exit code: 1
+  Actual exit code:   1
+PASS: tests/bad-acl-duplicate-description.yaml
+  Expected exit code: 1
+  Actual exit code:   1
+PASS: tests/bad-address-no-prefix.yaml
+  Expected exit code: 1
+  Actual exit code:   1
+PASS: tests/bad-address-outside.yaml
+  Expected exit code: 1
+  Actual exit code:   1
+PASS: tests/bad-missing-description.yaml
+  Expected exit code: 1
+  Actual exit code:   1
+PASS: tests/bad-no-deny.yaml
+  Expected exit code: 1
+  Actual exit code:   1
+PASS: tests/bad-no-permit.yaml
+  Expected exit code: 1
+  Actual exit code:   1
+PASS: tests/bad-no-port.yaml
+  Expected exit code: 1
+  Actual exit code:   1
+PASS: tests/bad-port-65536.yaml
+  Expected exit code: 1
+  Actual exit code:   1
+PASS: tests/bad-port-default-any.yaml
+  Expected exit code: 1
+  Actual exit code:   1
+PASS: tests/bad-port-icmp.yaml
+  Expected exit code: 1
+  Actual exit code:   1
+PASS: tests/bad-port-zero.yaml
+  Expected exit code: 1
+  Actual exit code:   1
+PASS: tests/bad-prefix-15.yaml
+  Expected exit code: 1
+  Actual exit code:   1
+PASS: tests/bad-vlan-4095.yaml
+  Expected exit code: 1
+  Actual exit code:   1
+PASS: tests/bad-vlan-count.yaml
+  Expected exit code: 1
+  Actual exit code:   1
+PASS: tests/bad-vlan-duplicate.yaml
+  Expected exit code: 1
+  Actual exit code:   1
+PASS: tests/bad-vlan-name-empty.yaml
+  Expected exit code: 1
+  Actual exit code:   1
+PASS: tests/bad-vlan-name-long.yaml
+  Expected exit code: 1
+  Actual exit code:   1
+PASS: tests/bad-vlan-name.yaml
+  Expected exit code: 1
+  Actual exit code:   1
+=======================================================
+Total tests: 20
+Passed: 20
+Failed: 0

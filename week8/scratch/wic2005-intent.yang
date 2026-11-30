@@ -1,0 +1,140 @@
+module wic2005-intent {
+  yang-version 1.1;
+
+  namespace "urn:wic2005:intent";
+  prefix wi;
+
+  import ietf-inet-types {
+    prefix inet;
+  }
+
+  organization "WIC2005 Programmable Network";
+  description
+    "Intent schema for Week 8 VLAN and ACL configuration.";
+
+  revision 2026-12-01 {
+    description "Add optional ACL logging configuration.";
+  }
+
+  revision 2026-11-30 {
+    description "Initial version of the intent model.";
+  }
+
+  container intent {
+    description "Desired VLANs and ACL entries.";
+
+    must "count(acl[action='permit']) >= 1" {
+      error-message "At least one permit ACL is required.";
+    }
+
+    must "count(acl[action='deny']) >= 1" {
+      error-message "At least one deny ACL is required.";
+    }
+
+    must "count(acl[port]) >= 1" {
+      error-message "At least one ACL must specify a port.";
+    }
+
+    leaf student_id_last4 {
+      type string {
+        pattern "4965";
+      }
+      mandatory true;
+      description "Student ID suffix for this lab.";
+    }
+
+    list vlans {
+      key "id";
+      min-elements 6;
+
+      description "Desired VLAN configurations.";
+
+      leaf id {
+        type uint16 {
+          range "100..4094";
+        }
+        description "VLAN identifier.";
+      }
+
+      leaf name {
+        type string {
+          length "1..32";
+          pattern "[A-Za-z0-9_-]+";
+        }
+        mandatory true;
+        description "VLAN name.";
+      }
+    }
+
+    list acl {
+      key "description";
+      min-elements 4;
+
+      description "Desired ACL rules.";
+
+      leaf description {
+        type string {
+          length "1..255";
+        }
+        description "Unique ACL rule description.";
+      }
+
+      leaf action {
+        type enumeration {
+          enum permit;
+          enum deny;
+        }
+        mandatory true;
+      }
+
+      leaf src {
+        type inet:ipv4-prefix;
+        mandatory true;
+
+        must "starts-with(., '10.65.') and "
+           + "number(substring-after(., '/')) >= 16" {
+          error-message
+            "Source must be within 10.65.0.0/16.";
+        }
+      }
+
+      leaf dst {
+        type inet:ipv4-prefix;
+        mandatory true;
+
+        must "starts-with(., '10.65.') and "
+           + "number(substring-after(., '/')) >= 16" {
+          error-message
+            "Destination must be within 10.65.0.0/16.";
+        }
+      }
+
+      leaf protocol {
+        type enumeration {
+          enum tcp;
+          enum udp;
+          enum icmp;
+          enum any;
+        }
+        default "any";
+      }
+
+      leaf log {
+        type boolean;
+        description
+          "Whether matching ACL traffic should be logged.";
+      }
+
+      leaf port {
+        type inet:port-number {
+          range "1..65535";
+        }
+
+        must "../protocol = 'tcp' or ../protocol = 'udp'" {
+          error-message
+            "Ports are only allowed for TCP or UDP.";
+        }
+      }
+    }
+  }
+}
